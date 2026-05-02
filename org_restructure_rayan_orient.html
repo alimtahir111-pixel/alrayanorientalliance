@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إعادة الهيكلة المؤسسية — تحالف الريان وأورينت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --purple:#3C3489;--purple-l:#EEEDFE;--purple-m:#AFA9EC;
+  --teal:#085041;--teal-l:#E1F5EE;--teal-m:#5DCAA5;
+  --blue:#0C447C;--blue-l:#E6F1FB;--blue-m:#85B7EB;
+  --amber:#633806;--amber-l:#FAEEDA;--amber-m:#EF9F27;
+  --coral:#7a2e14;--coral-l:#FAECE7;--coral-m:#D85A30;
+  --red:#7a1a1a;--red-l:#FCEBEB;--red-m:#E24B4A;
+  --gray:#2c2c2a;--gray-l:#f5f4ef;--gray-m:#B4B2A9;
+  --border:#D3D1C7;--text:#2c2c2a;--muted:#888780;
+}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--gray-l);color:var(--text);font-size:14px;line-height:1.6}
+[contenteditable]{cursor:text;border-radius:3px;transition:background .15s}
+[contenteditable]:hover:not(:focus){background:rgba(127,119,221,0.08)}
+[contenteditable]:focus{outline:2px solid var(--purple-m);border-radius:3px;background:#fff}
+
+/* NAV */
+.nav{background:#fff;border-bottom:2px solid var(--border);position:sticky;top:0;z-index:100;display:flex;align-items:center;overflow-x:auto;padding:0 12px;gap:2px}
+.nav-logo{font-size:12px;font-weight:700;color:var(--purple);white-space:nowrap;padding:12px 16px 12px 4px;border-left:1px solid var(--border);margin-left:6px}
+.tab{padding:13px 14px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:color .15s;user-select:none}
+.tab.active{color:var(--purple);border-bottom-color:var(--purple)}
+.tab:hover:not(.active){color:var(--text)}
+.tab .num{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--border);color:var(--muted);font-size:10px;text-align:center;line-height:18px;margin-left:5px;font-weight:700}
+.tab.active .num{background:var(--purple);color:#fff}
+
+/* PAGES */
+.page{display:none;padding:28px 20px 60px;max-width:1100px;margin:0 auto}
+.page.active{display:block}
+
+/* SECTION HEADER */
+.s-head{margin-bottom:24px}
+.s-title{font-size:20px;font-weight:900;color:var(--purple);margin-bottom:4px}
+.s-desc{font-size:12px;color:var(--muted)}
+.edit-hint{display:inline-block;font-size:10px;color:var(--gray-m);background:#f5f4ef;border:1px solid var(--border);border-radius:20px;padding:3px 10px;margin-bottom:16px}
+
+/* ══ PAGE 1: ORG CHART ══ */
+.org-wrap{overflow-x:auto;padding-bottom:12px}
+.org{min-width:700px}
+
+/* PARTNERS ROW */
+.partners{display:flex;justify-content:center;gap:8px;margin-bottom:0}
+.partner-col{display:flex;flex-direction:column;align-items:center;width:50%;padding:0 8px}
+.partner-col.left{border-left:1px dashed var(--border)}
+
+/* BOX */
+.b{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px 12px;border-radius:8px;border:1px solid;line-height:1.35;width:100%}
+.b-name{font-size:13px;font-weight:700;display:block}
+.b-role{font-size:10px;display:block;margin-top:2px}
+.b-partner{background:var(--purple-l);border-color:var(--purple-m);max-width:200px}
+.b-partner .b-name{color:var(--purple)}
+.b-partner .b-role{color:#534AB7}
+.b-front{background:var(--blue-l);border-color:var(--blue-m)}
+.b-front .b-name{color:var(--blue)}
+.b-front .b-role{color:#185FA5}
+.b-back{background:var(--teal-l);border-color:var(--teal-m)}
+.b-back .b-name{color:var(--teal)}
+.b-back .b-role{color:#0F6E56}
+.b-finance{background:var(--amber-l);border-color:var(--amber-m)}
+.b-finance .b-name{color:var(--amber)}
+.b-finance .b-role{color:#854F0B}
+.b-saudi{background:var(--coral-l);border-color:var(--coral-m)}
+.b-saudi .b-name{color:var(--coral)}
+.b-saudi .b-role{color:#993C1D}
+.b-emp{background:#fff;border-color:var(--border)}
+.b-emp .b-name{color:var(--text)}
+.b-emp .b-role{color:var(--muted)}
+.b-vacant{background:#fafaf8;border-color:var(--border);border-style:dashed}
+.b-vacant .b-name{color:var(--gray-m)}
+.b-vacant .b-role{color:var(--gray-m);font-size:10px}
+.b-group-owner{background:linear-gradient(135deg,#EEEDFE,#E1F5EE);border:1.5px dashed var(--purple-m)}
+.b-group-owner .b-name{color:var(--purple)}
+.b-group-owner .b-role{color:var(--teal)}
+
+/* CONNECTORS */
+.vl{width:1px;background:var(--border);flex-shrink:0;align-self:center}
+.section-bar{display:flex;align-items:center;gap:8px;margin:10px 0 6px;width:100%}
+.section-tag{font-size:10px;font-weight:700;padding:2px 10px;border-radius:20px;white-space:nowrap}
+.tag-front{background:var(--blue-l);color:var(--blue)}
+.tag-back{background:var(--teal-l);color:var(--teal)}
+.tag-finance{background:var(--amber-l);color:var(--amber)}
+.tag-regional{background:#f1efea;color:var(--muted)}
+.tag-saudi{background:var(--coral-l);color:var(--coral)}
+.section-line{flex:1;height:1px;background:var(--border)}
+
+.row3{display:flex;width:100%;gap:6px;position:relative}
+.row3::before{content:'';position:absolute;top:0;right:calc(100%/6);left:calc(100%/6);height:1px;background:var(--border)}
+.col3{flex:1;display:flex;flex-direction:column;align-items:center}
+
+.row2{display:flex;width:96%;gap:6px;position:relative;justify-content:space-around}
+.row2::before{content:'';position:absolute;top:0;right:10%;left:10%;height:1px;background:var(--border)}
+.col2{width:47%;display:flex;flex-direction:column;align-items:center}
+
+/* CENTRAL ROW */
+.central-wrap{border:1px dashed var(--amber-m);border-radius:8px;padding:7px 8px 9px;background:rgba(250,238,218,0.25);width:100%}
+.central-lbl{font-size:10px;font-weight:700;color:var(--amber);text-align:center;margin-bottom:6px}
+.central-row{display:flex;gap:6px}
+.central-row .b{flex:1;min-width:0}
+
+/* ══ PAGE 2: ROLES ══ */
+.roles-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.role-card{background:#fff;border-radius:10px;border:1px solid var(--border);overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.role-head{padding:12px 14px;display:flex;align-items:center;gap:10px}
+.role-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.role-title{font-size:13px;font-weight:700}
+.role-subtitle{font-size:11px;color:var(--muted)}
+.role-body{padding:10px 14px 14px;border-top:1px solid var(--gray-l)}
+.role-section{margin-bottom:10px}
+.role-section:last-child{margin-bottom:0}
+.role-sec-lbl{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+.role-item{display:flex;align-items:flex-start;gap:6px;margin-bottom:4px;font-size:12px}
+.dot-yes{color:#1D9E75;font-size:14px;flex-shrink:0;line-height:1.4}
+.dot-no{color:var(--red-m);font-size:14px;flex-shrink:0;line-height:1.4}
+.dot-with{color:var(--purple);font-size:14px;flex-shrink:0;line-height:1.4}
+
+/* ══ PAGE 3: GROUP OWNER ══ */
+.go-hero{background:linear-gradient(135deg,var(--purple-l),var(--teal-l));border-radius:12px;padding:24px;margin-bottom:20px;border:1px solid var(--purple-m)}
+.go-hero-title{font-size:18px;font-weight:900;color:var(--purple);margin-bottom:8px}
+.go-hero-text{font-size:13px;color:var(--text);line-height:1.7}
+.go-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.go-card{background:#fff;border-radius:10px;border:1px solid var(--border);padding:14px}
+.go-card-title{font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px}
+.go-card-item{font-size:12px;color:var(--text);margin-bottom:4px;display:flex;gap:6px}
+
+.flow-wrap{background:#fff;border-radius:10px;border:1px solid var(--border);padding:16px;margin:16px 0}
+.flow-title{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:12px}
+.flow-steps{display:flex;align-items:center;gap:0;overflow-x:auto;padding-bottom:4px}
+.flow-step{flex-shrink:0;text-align:center;padding:8px 14px}
+.flow-step-label{font-size:11px;font-weight:700;margin-bottom:3px}
+.flow-step-sub{font-size:10px;color:var(--muted)}
+.flow-arrow{color:var(--border);font-size:18px;flex-shrink:0;padding:0 2px}
+
+/* ══ PAGE 4: IMPLEMENTATION ══ */
+.impl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.impl-grid{grid-template-columns:1fr}}
+.impl-card{background:#fff;border-radius:10px;border:1px solid var(--border);overflow:hidden}
+.impl-head{padding:12px 14px;border-bottom:1px solid var(--gray-l);font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}
+.impl-body{padding:14px}
+.impl-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-bottom:1px solid var(--gray-l);font-size:12px}
+.impl-row:last-child{border-bottom:none;padding-bottom:0}
+.impl-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;white-space:nowrap;flex-shrink:0}
+.badge-now{background:var(--red-l);color:var(--red)}
+.badge-soon{background:var(--amber-l);color:var(--amber)}
+.badge-later{background:var(--teal-l);color:var(--teal)}
+.combine-table{width:100%;border-collapse:collapse;font-size:12px}
+.combine-table th{background:var(--gray-l);padding:8px 10px;text-align:right;font-weight:700;font-size:11px;color:var(--muted)}
+.combine-table td{padding:8px 10px;border-bottom:1px solid var(--gray-l);vertical-align:top}
+.combine-table tr:last-child td{border-bottom:none}
+
+/* ══ PAGE 5: RACI ══ */
+.raci-wrap{overflow-x:auto}
+.raci-table{border-collapse:collapse;font-size:11px;width:100%;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.raci-table th{background:#1a1640;color:#fff;padding:9px 8px;text-align:center;font-size:10px;font-weight:600;white-space:nowrap}
+.raci-table th.func{text-align:right;min-width:120px}
+.raci-table td{padding:8px 8px;border-bottom:1px solid var(--gray-l);text-align:center;vertical-align:middle}
+.raci-table td.func{text-align:right;font-size:12px;font-weight:600;color:var(--text);background:var(--gray-l);border-left:1px solid var(--border)}
+.raci-table tr:last-child td{border-bottom:none}
+.r{background:#FCEBEB;color:#7a1a1a;font-weight:700;border-radius:4px;padding:2px 6px;font-size:11px}
+.a{background:#EEEDFE;color:#3C3489;font-weight:700;border-radius:4px;padding:2px 6px;font-size:11px}
+.c{background:#E1F5EE;color:#085041;font-weight:700;border-radius:4px;padding:2px 6px;font-size:11px}
+.i{background:#f5f4ef;color:#888780;font-weight:700;border-radius:4px;padding:2px 6px;font-size:11px}
+.raci-legend{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.raci-legend-item{display:flex;align-items:center;gap:5px;font-size:11px}
+
+/* ══ PAGE 6: RISKS ══ */
+.risk-card{background:#fff;border-radius:10px;border:1px solid var(--border);overflow:hidden;margin-bottom:12px}
+.risk-head{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--gray-l)}
+.risk-num{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0}
+.risk-h{color:var(--red);background:var(--red-l)}
+.risk-m{color:var(--amber);background:var(--amber-l)}
+.risk-title{font-size:13px;font-weight:700;flex:1}
+.risk-badge{font-size:10px;padding:2px 10px;border-radius:10px;font-weight:700;white-space:nowrap}
+.rb-critical{background:var(--red-l);color:var(--red)}
+.rb-high{background:var(--amber-l);color:var(--amber)}
+.risk-body{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.risk-body{grid-template-columns:1fr}}
+.risk-section-lbl{font-size:10px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.risk-text{font-size:12px;color:var(--text);line-height:1.6}
+.risk-fix{background:var(--teal-l);border-radius:8px;padding:10px 12px}
+.risk-fix .risk-section-lbl{color:var(--teal)}
+.risk-fix .risk-text{color:var(--teal)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-logo">الريان · أورينت</div>
+  <div class="tab active" onclick="sp('p1',this)"><span class="num">1</span> الهيكل التنظيمي</div>
+  <div class="tab" onclick="sp('p2',this)"><span class="num">2</span> تحديد الأدوار</div>
+  <div class="tab" onclick="sp('p3',this)"><span class="num">3</span> مسؤول المجموعة</div>
+  <div class="tab" onclick="sp('p4',this)"><span class="num">4</span> الخطة التنفيذية</div>
+  <div class="tab" onclick="sp('p5',this)"><span class="num">5</span> مصفوفة المسؤوليات</div>
+  <div class="tab" onclick="sp('p6',this)"><span class="num">6</span> المخاطر الهيكلية</div>
+</div>
+
+<!-- ══════════════════════ PAGE 1 ══════════════════════ -->
+<div class="page active" id="p1">
+  <div class="s-head">
+    <div class="s-title" contenteditable="true">الهيكل التنظيمي المحسّن</div>
+    <div class="s-desc" contenteditable="true">هيكل هجين — فصل واضح بين الخط الأمامي (المبيعات) والخط الخلفي (العمليات) — قابل للتوسع</div>
+  </div>
+  <div class="edit-hint">✎ انقر أي نص لتعديله</div>
+
+  <div class="org-wrap"><div class="org">
+
+    <!-- PARTNERS -->
+    <div class="partners">
+
+      <!-- LEFT: محمد -->
+      <div class="partner-col left">
+        <div class="b b-partner">
+          <span class="b-name" contenteditable="true">محمد عبدالصمد</span>
+          <span class="b-role" contenteditable="true">شريك مؤسس · قائد مكتب أديس</span>
+        </div>
+        <div class="vl" style="height:14px"></div>
+
+        <!-- FRONT OFFICE -->
+        <div class="section-bar">
+          <span class="section-tag tag-front">الخط الأمامي — المبيعات</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="row2">
+          <div class="col2">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-front">
+              <span class="b-name" contenteditable="true">المبيعات المجمعة</span>
+              <span class="b-role" contenteditable="true">B2B — شركات ومجموعات</span>
+            </div>
+            <div class="vl" style="height:6px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">مسؤول حسابات</span>
+              <span class="b-role" contenteditable="true">شاغر — للتعيين</span>
+            </div>
+          </div>
+          <div class="col2">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-front">
+              <span class="b-name" contenteditable="true">المبيعات المباشرة</span>
+              <span class="b-role" contenteditable="true">B2C — أفراد وVIP</span>
+            </div>
+            <div class="vl" style="height:6px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">عبدالله بيان</span>
+              <span class="b-role" contenteditable="true">مسؤول مبيعات مباشرة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BACK OFFICE -->
+        <div class="section-bar" style="margin-top:14px">
+          <span class="section-tag tag-back">الخط الخلفي — العمليات</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="row3">
+          <div class="col3">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-back">
+              <span class="b-name" contenteditable="true">جزمان</span>
+              <span class="b-role" contenteditable="true">نسك وتأشيرات</span>
+            </div>
+          </div>
+          <div class="col3">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-back">
+              <span class="b-name" contenteditable="true">سارة</span>
+              <span class="b-role" contenteditable="true">حجوزات وسكن</span>
+            </div>
+          </div>
+          <div class="col3">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-back">
+              <span class="b-name" contenteditable="true">زياد</span>
+              <span class="b-role" contenteditable="true">نقل وتنسيق</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTRAL -->
+        <div class="section-bar" style="margin-top:14px">
+          <span class="section-tag tag-finance">وظائف مركزية</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="central-wrap" style="margin-top:0">
+          <div class="central-lbl">تخدم التحالف بالكامل</div>
+          <div class="central-row">
+            <div class="b b-finance">
+              <span class="b-name" contenteditable="true">ريم ✦</span>
+              <span class="b-role" contenteditable="true">مالية ومحاسبة</span>
+            </div>
+            <div class="b b-finance">
+              <span class="b-name" contenteditable="true">شيماء</span>
+              <span class="b-role" contenteditable="true">تسويق ومحتوى</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- REGIONAL -->
+        <div class="section-bar" style="margin-top:14px">
+          <span class="section-tag tag-regional">الفروع الإقليمية</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="row2">
+          <div class="col2">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-emp" style="background:#f9f8f5;border-color:var(--border)">
+              <span class="b-name" contenteditable="true">مكتب إقليم الصومال</span>
+              <span class="b-role" contenteditable="true">جيجيقا</span>
+            </div>
+            <div class="vl" style="height:5px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">ميمونة</span>
+              <span class="b-role" contenteditable="true">مبيعات مجمعة + مباشرة</span>
+            </div>
+            <div class="vl" style="height:4px"></div>
+            <div class="b b-vacant">
+              <span class="b-name" contenteditable="true">شاغر</span>
+              <span class="b-role" contenteditable="true">مسؤول سوشيال (صومالي)</span>
+            </div>
+          </div>
+          <div class="col2">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-emp" style="background:#f9f8f5;border-color:var(--border)">
+              <span class="b-name" contenteditable="true">مكتب نيجيريا</span>
+              <span class="b-role" contenteditable="true">أبوجا</span>
+            </div>
+            <div class="vl" style="height:5px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">موسى</span>
+              <span class="b-role" contenteditable="true">مدير المكتب + مبيعات</span>
+            </div>
+            <div class="vl" style="height:4px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">أنيسة</span>
+              <span class="b-role" contenteditable="true">مبيعات</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: عبدالباسط -->
+      <div class="partner-col">
+        <div class="b b-partner">
+          <span class="b-name" contenteditable="true">عبدالباسط طاهر</span>
+          <span class="b-role" contenteditable="true">شريك مؤسس · قائد العمليات السعودية</span>
+        </div>
+        <div class="vl" style="height:14px"></div>
+
+        <div class="section-bar">
+          <span class="section-tag tag-saudi">طبقة التنفيذ الميداني</span>
+          <div class="section-line"></div>
+        </div>
+        <div class="row2">
+          <div class="col2">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-saudi">
+              <span class="b-name" contenteditable="true">عمليات المطار</span>
+              <span class="b-role" contenteditable="true">استقبال + جرد + نقل</span>
+            </div>
+            <div class="vl" style="height:5px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">إيلاف</span>
+              <span class="b-role" contenteditable="true">مسؤولة المطار</span>
+            </div>
+          </div>
+          <div class="col2">
+            <div class="vl" style="height:10px"></div>
+            <div class="b b-saudi">
+              <span class="b-name" contenteditable="true">عمليات الميدان</span>
+              <span class="b-role" contenteditable="true">تسكين + طواف + مغادرة</span>
+            </div>
+            <div class="vl" style="height:5px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">محمود</span>
+              <span class="b-role" contenteditable="true">تسكين مكة</span>
+            </div>
+            <div class="vl" style="height:4px"></div>
+            <div class="b b-emp">
+              <span class="b-name" contenteditable="true">حنان</span>
+              <span class="b-role" contenteditable="true">مندوبة ميدانية</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUP OWNER CALLOUT -->
+        <div style="margin-top:18px;padding:12px;background:linear-gradient(135deg,var(--purple-l),var(--teal-l));border-radius:10px;border:1.5px dashed var(--purple-m)">
+          <div style="font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px">مسؤول المجموعة — دور مقترح</div>
+          <div class="b b-group-owner">
+            <span class="b-name" contenteditable="true">مسؤول المجموعة</span>
+            <span class="b-role" contenteditable="true">يملك رحلة العميل من البيع للتسليم</span>
+          </div>
+          <div style="font-size:10px;color:var(--muted);margin-top:7px;line-height:1.5">يجلس بين الخط الأمامي والخلفي · ينسق مع الجميع · يرفع لمحمد مباشرة</div>
+        </div>
+
+        <div style="margin-top:14px;padding:10px 12px;background:var(--amber-l);border-radius:8px;border:1px solid var(--amber-m)">
+          <div style="font-size:10px;font-weight:700;color:var(--amber);margin-bottom:4px">ملاحظة تشغيلية</div>
+          <div style="font-size:11px;color:var(--amber)" contenteditable="true">✦ ريم تشغل دور المديرة الإدارية مؤقتاً بالتوازي مع المالية · يُوصى بفصل الدورين عند رفع الكفاءة</div>
+        </div>
+      </div>
+
+    </div><!-- end partners -->
+
+  </div></div><!-- end org -->
+</div>
+
+<!-- ══════════════════════ PAGE 2 ══════════════════════ -->
+<div class="page" id="p2">
+  <div class="s-head">
+    <div class="s-title">تحديد الأدوار — من يفعل ماذا</div>
+    <div class="s-desc">لكل دور: المسؤوليات الفعلية، ما لا يقع عليه، وجهات التنسيق — الفصل الواضح يلغي التداخل</div>
+  </div>
+
+  <div class="roles-grid">
+
+    <!-- سارة -->
+    <div class="role-card">
+      <div class="role-head" style="background:var(--blue-l)">
+        <div class="role-icon" style="background:var(--blue-l);border:1px solid var(--blue-m)">📋</div>
+        <div><div class="role-title" style="color:var(--blue)" contenteditable="true">سارة</div><div class="role-subtitle" contenteditable="true">مسؤولة الحجوزات والسكن</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">حجز السكن المبدئي والتأكيد</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">مراقبة أسعار الفنادق والتفاوض</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إعداد كشف التسكين مع جزمان</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">متابعة تأكيد الحجز قبل الموسم</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامها</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التحصيل المالي أو استلام المبالغ</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">إصدار التأشيرات أو نسك</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التواصل المباشر مع المعتمرين</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🔗 تنسق مع</div>
+          <div class="role-item"><span class="dot-with">→</span><span contenteditable="true">جزمان (التأشيرات) · زياد (النقل) · ريم (الفواتير)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- جزمان -->
+    <div class="role-card">
+      <div class="role-head" style="background:var(--teal-l)">
+        <div class="role-icon" style="background:var(--teal-l);border:1px solid var(--teal-m)">🔐</div>
+        <div><div class="role-title" style="color:var(--teal)" contenteditable="true">جزمان</div><div class="role-subtitle" contenteditable="true">مسؤولة نظام نسك والتأشيرات</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">رفع الجوازات وإصدار التأشيرات</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">ربط الفندق بالتأشيرة في نسك</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">معالجة التأشيرات المعلقة والسفارة</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إدارة اليوزرات والصلاحيات</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">توثيق الإجراءات وتدريب بديل</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامها</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التحصيل المالي أو المحاسبة</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">حجز الفنادق بشكل مستقل</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التسويق أو الرد على العملاء</span></div>
+        </div>
+        <div class="role-section" style="background:var(--red-l);border-radius:6px;padding:8px">
+          <div class="role-sec-lbl" style="color:var(--red)">⚠️ خطر حرج</div>
+          <div style="font-size:11px;color:var(--red)" contenteditable="true">جزمان نقطة فشل وحيدة — يجب توثيق جميع الإجراءات وتدريب شخص بديل فوراً</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ريم -->
+    <div class="role-card">
+      <div class="role-head" style="background:var(--amber-l)">
+        <div class="role-icon" style="background:var(--amber-l);border:1px solid var(--amber-m)">💰</div>
+        <div><div class="role-title" style="color:var(--amber)" contenteditable="true">ريم</div><div class="role-subtitle" contenteditable="true">المحاسبة والتحصيل المالي</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">التحصيل المالي والتحقق من الدفع</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إصدار الفواتير وكشوفات الحساب</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">متابعة تحويلات الصرافين</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">التقارير المالية الشهرية</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامها</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">قرارات التسعير (شأن الإدارة)</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">عمليات الحجز أو النقل</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التواصل المباشر مع المعتمرين</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🔗 تنسق مع</div>
+          <div class="role-item"><span class="dot-with">→</span><span contenteditable="true">محمد (الاعتماد) · كل الفرق (الفواتير)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- شيماء -->
+    <div class="role-card">
+      <div class="role-head" style="background:var(--purple-l)">
+        <div class="role-icon" style="background:var(--purple-l);border:1px solid var(--purple-m)">📱</div>
+        <div><div class="role-title" style="color:var(--purple)" contenteditable="true">شيماء</div><div class="role-subtitle" contenteditable="true">التسويق والمحتوى الرقمي</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إدارة حسابات العلامات الخمس</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إنتاج المحتوى وخطط النشر</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">توليد الليدز وتحليل التفاعل</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامها</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">إغلاق صفقات المبيعات</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">عمليات نسك أو الحجوزات</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">الرد على استفسارات بيعية معقدة</span></div>
+        </div>
+        <div class="role-section" style="background:var(--amber-l);border-radius:6px;padding:8px">
+          <div class="role-sec-lbl" style="color:var(--amber)">⚡ ملاحظة</div>
+          <div style="font-size:11px;color:var(--amber)" contenteditable="true">شيماء محمّلة بأكثر من دور حالياً — فصل الدعم الفني لنسك عن التسويق أولوية</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- زياد -->
+    <div class="role-card">
+      <div class="role-head" style="background:var(--teal-l)">
+        <div class="role-icon" style="background:var(--teal-l);border:1px solid var(--teal-m)">🚌</div>
+        <div><div class="role-title" style="color:var(--teal)" contenteditable="true">زياد</div><div class="role-subtitle" contenteditable="true">تنسيق النقل والتأشيرات</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">التنسيق مع شركة النقل</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">جداول المغادرة والوصول</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">المراسلات مع الجهات السعودية</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">دعم إجراءات التأشيرات</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامه</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">حجوزات الفنادق (سارة)</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التحصيل المالي (ريم)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- عبدالله بيان -->
+    <div class="role-card">
+      <div class="role-head" style="background:var(--blue-l)">
+        <div class="role-icon" style="background:var(--blue-l);border:1px solid var(--blue-m)">🌟</div>
+        <div><div class="role-title" style="color:var(--blue)" contenteditable="true">عبدالله بيان</div><div class="role-subtitle" contenteditable="true">مسؤول المبيعات المباشرة B2C</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">تحويل الاستفسارات لمبيعات مغلقة</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إدارة علاقات العملاء الأفراد والـVIP</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">تقديم عروض مخصصة للعملاء</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">تسليم الملف للعمليات بعد البيع</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامه</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">العمليات التشغيلية بعد البيع</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">التحصيل المالي المباشر</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ميمونة -->
+    <div class="role-card">
+      <div class="role-head" style="background:#f1efea">
+        <div class="role-icon" style="background:#f1efea;border:1px solid var(--border)">🗺️</div>
+        <div><div class="role-title" contenteditable="true">ميمونة</div><div class="role-subtitle" contenteditable="true">مكتب إقليم الصومال — مبيعات B2B+B2C</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">مبيعات مجمعة ومباشرة في جيجيقا</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">رفع بيانات العملاء في Google Drive</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إرسال الجوازات للمركز في أديس</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">بيع تذاكر ما بين المدن</span></div>
+        </div>
+        <div class="role-section">
+          <div class="role-sec-lbl">🚫 ليس من مهامها</div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">العمليات التشغيلية (ترسلها للمركز)</span></div>
+          <div class="role-item"><span class="dot-no">✗</span><span contenteditable="true">إصدار التأشيرات مباشرة</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- موسى -->
+    <div class="role-card">
+      <div class="role-head" style="background:#f1efea">
+        <div class="role-icon" style="background:#f1efea;border:1px solid var(--border)">🏢</div>
+        <div><div class="role-title" contenteditable="true">موسى</div><div class="role-subtitle" contenteditable="true">مدير مكتب نيجيريا</div></div>
+      </div>
+      <div class="role-body">
+        <div class="role-section">
+          <div class="role-sec-lbl">✅ مسؤولياتها</div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">إدارة مكتب أبوجا اليومية</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">مبيعات وإغلاق الصفقات</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">تقارير أسبوعية لمحمد</span></div>
+          <div class="role-item"><span class="dot-yes">◆</span><span contenteditable="true">الإشراف على أنيسة</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end roles-grid -->
+</div>
+
+<!-- ══════════════════════ PAGE 3 ══════════════════════ -->
+<div class="page" id="p3">
+  <div class="s-head">
+    <div class="s-title">مسؤول المجموعة — Group Owner</div>
+    <div class="s-desc">الدور الذي يحل مشكلة "الكرة تقع بين الكراسي" — من البيع للتسليم</div>
+  </div>
+
+  <div class="go-hero">
+    <div class="go-hero-title">ما هو مسؤول المجموعة؟</div>
+    <div class="go-hero-text" contenteditable="true">
+      مسؤول المجموعة هو الشخص الذي يمتلك رحلة المجموعة كاملةً من لحظة تأكيد البيع حتى انتهاء الرحلة وما بعدها. هو ليس مشغّلاً تشغيلياً بالمعنى الكامل، بل هو <strong>حلقة الوصل</strong> بين العميل وجميع الأقسام. عندما يكون هناك مشكلة، مسؤول المجموعة هو أول من يعلم وأول من يتصرف.
+    </div>
+  </div>
+
+  <!-- FLOW -->
+  <div class="flow-wrap">
+    <div class="flow-title">رحلة مسؤول المجموعة مع العميل</div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-step-label" style="color:var(--blue)">1. استلام الملف</div>
+        <div class="flow-step-sub">من فريق المبيعات</div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step">
+        <div class="flow-step-label" style="color:var(--teal)">2. تنسيق العمليات</div>
+        <div class="flow-step-sub">نسك · حجوزات · نقل</div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step">
+        <div class="flow-step-label" style="color:var(--amber)">3. تأكيد التأشيرات</div>
+        <div class="flow-step-sub">متابعة مع جزمان</div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step">
+        <div class="flow-step-label" style="color:var(--coral)">4. تسليم للسعودية</div>
+        <div class="flow-step-sub">أمر تشغيل لعبدالباسط</div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step">
+        <div class="flow-step-label" style="color:var(--purple)">5. متابعة الرحلة</div>
+        <div class="flow-step-sub">يومياً في الميدان</div>
+      </div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step">
+        <div class="flow-step-label" style="color:var(--teal)">6. ما بعد الرحلة</div>
+        <div class="flow-step-sub">تقييم رضا + إغلاق</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="go-cards">
+    <div class="go-card">
+      <div class="go-card-title">📍 موقعه في الهيكل</div>
+      <div class="go-card-item"><span>→</span><span contenteditable="true">يرفع مباشرة لمحمد عبدالصمد</span></div>
+      <div class="go-card-item"><span>→</span><span contenteditable="true">يجلس بين الخط الأمامي والخلفي</span></div>
+      <div class="go-card-item"><span>→</span><span contenteditable="true">يملك صلاحية التنسيق مع جميع الأقسام</span></div>
+      <div class="go-card-item"><span>→</span><span contenteditable="true">يعمل على مستوى المجموعة الواحدة</span></div>
+    </div>
+    <div class="go-card">
+      <div class="go-card-title">✅ ما يفعله</div>
+      <div class="go-card-item"><span>◆</span><span contenteditable="true">يستلم ملف العميل من المبيعات</span></div>
+      <div class="go-card-item"><span>◆</span><span contenteditable="true">يضمن اكتمال الوثائق والمدفوعات</span></div>
+      <div class="go-card-item"><span>◆</span><span contenteditable="true">يتابع التأشيرات والحجوزات يومياً</span></div>
+      <div class="go-card-item"><span>◆</span><span contenteditable="true">يُعد أمر التشغيل ويرسله للسعودية</span></div>
+      <div class="go-card-item"><span>◆</span><span contenteditable="true">يحل المشكلات الطارئة فوراً</span></div>
+      <div class="go-card-item"><span>◆</span><span contenteditable="true">يتواصل مع العميل طوال الرحلة</span></div>
+    </div>
+    <div class="go-card">
+      <div class="go-card-title">🚫 ما لا يفعله</div>
+      <div class="go-card-item"><span>✗</span><span contenteditable="true">لا يُصدر التأشيرات (جزمان)</span></div>
+      <div class="go-card-item"><span>✗</span><span contenteditable="true">لا يحجز الفنادق مباشرة (سارة)</span></div>
+      <div class="go-card-item"><span>✗</span><span contenteditable="true">لا يستلم الأموال (ريم)</span></div>
+      <div class="go-card-item"><span>✗</span><span contenteditable="true">لا يُغلق الصفقات (المبيعات)</span></div>
+    </div>
+    <div class="go-card">
+      <div class="go-card-title">💡 من يشغل هذا الدور الآن؟</div>
+      <div contenteditable="true" style="font-size:12px;color:var(--text);line-height:1.6">
+        حالياً لا يوجد شخص محدد يملك هذا الدور بوضوح، وهذا هو سبب كثير من التأخيرات والتداخلات. في المرحلة الأولى يمكن أن يتولاه محمد عبدالصمد مؤقتاً أو عبدالله بيان للعملاء الأفراد، مع تخصيص الدور بشكل رسمي لشخص متفرغ لاحقاً.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 4 ══════════════════════ -->
+<div class="page" id="p4">
+  <div class="s-head">
+    <div class="s-title">الخطة التنفيذية — كيف تطبق الهيكل فعلياً</div>
+    <div class="s-desc">خطوات عملية للتطبيق الفوري والمرحلي — مناسبة للفريق الصغير</div>
+  </div>
+
+  <div class="impl-grid">
+
+    <div class="impl-card">
+      <div class="impl-head" style="background:var(--red-l);color:var(--red)">⚡ الأولويات الفورية</div>
+      <div class="impl-body">
+        <div class="impl-row"><span class="impl-badge badge-now">الآن</span><span contenteditable="true">توثيق إجراءات جزمان كاملاً وتدريب شخص بديل</span></div>
+        <div class="impl-row"><span class="impl-badge badge-now">الآن</span><span contenteditable="true">تحديد هوية مسؤول المجموعة لكل رحلة قادمة</span></div>
+        <div class="impl-row"><span class="impl-badge badge-now">الآن</span><span contenteditable="true">فصل صلاحيات ريم عن العمليات — مالية فقط</span></div>
+        <div class="impl-row"><span class="impl-badge badge-now">الآن</span><span contenteditable="true">تفعيل Google Drive لجميع الملفات</span></div>
+        <div class="impl-row"><span class="impl-badge badge-soon">أسبوع</span><span contenteditable="true">توضيح دور عبدالله بيان لكل الفريق</span></div>
+        <div class="impl-row"><span class="impl-badge badge-soon">أسبوع</span><span contenteditable="true">إعداد نموذج تسليم موحد بين المبيعات والعمليات</span></div>
+        <div class="impl-row"><span class="impl-badge badge-later">شهر</span><span contenteditable="true">مراجعة أداء الهيكل وتعديله بناءً على التطبيق</span></div>
+      </div>
+    </div>
+
+    <div class="impl-card">
+      <div class="impl-head" style="background:var(--teal-l);color:var(--teal)">🔗 دمج الأدوار المؤقتة (فريق صغير)</div>
+      <div class="impl-body">
+        <table class="combine-table">
+          <thead><tr><th>الموظف</th><th>الدور الأساسي</th><th>الدور المؤقت الإضافي</th></tr></thead>
+          <tbody>
+            <tr>
+              <td contenteditable="true"><strong>ريم</strong></td>
+              <td contenteditable="true">محاسبة</td>
+              <td contenteditable="true">إدارية مؤقتة ← افصل عند توفر كادر</td>
+            </tr>
+            <tr>
+              <td contenteditable="true"><strong>سارة</strong></td>
+              <td contenteditable="true">حجوزات</td>
+              <td contenteditable="true">مسؤول مجموعة مؤقت للمجموعات الكبيرة</td>
+            </tr>
+            <tr>
+              <td contenteditable="true"><strong>عبدالله</strong></td>
+              <td contenteditable="true">B2C مبيعات</td>
+              <td contenteditable="true">مسؤول مجموعة للعملاء الأفراد</td>
+            </tr>
+            <tr>
+              <td contenteditable="true"><strong>موسى</strong></td>
+              <td contenteditable="true">مدير نيجيريا</td>
+              <td contenteditable="true">مسؤول حسابات B2B لنيجيريا</td>
+            </tr>
+            <tr>
+              <td contenteditable="true"><strong>ميمونة</strong></td>
+              <td contenteditable="true">مبيعات صومال</td>
+              <td contenteditable="true">B2B + B2C معاً (السوق صغير)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="impl-card">
+      <div class="impl-head" style="background:var(--blue-l);color:var(--blue)">📋 نموذج تسليم المجموعة</div>
+      <div class="impl-body">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">عند انتقال المجموعة من المبيعات → العمليات يجب توثيق:</div>
+        <div class="impl-row"><span style="color:var(--blue)">□</span><span contenteditable="true">اسم المجموعة وعدد الأفراد</span></div>
+        <div class="impl-row"><span style="color:var(--blue)">□</span><span contenteditable="true">تاريخ السفر وتفاصيل الرحلة</span></div>
+        <div class="impl-row"><span style="color:var(--blue)">□</span><span contenteditable="true">المبلغ المدفوع والمتبقي</span></div>
+        <div class="impl-row"><span style="color:var(--blue)">□</span><span contenteditable="true">طلبات خاصة (VIP / إعاقة / كبار سن)</span></div>
+        <div class="impl-row"><span style="color:var(--blue)">□</span><span contenteditable="true">مسؤول المجموعة المعين</span></div>
+        <div class="impl-row"><span style="color:var(--blue)">□</span><span contenteditable="true">توقيع المبيعات وتوقيع العمليات</span></div>
+      </div>
+    </div>
+
+    <div class="impl-card">
+      <div class="impl-head" style="background:var(--purple-l);color:var(--purple)">📈 خارطة التوسع المستقبلي</div>
+      <div class="impl-body">
+        <div class="impl-row"><span class="impl-badge badge-now">الآن</span><span contenteditable="true">تعيين مسؤول B2B (شاغر حالياً)</span></div>
+        <div class="impl-row"><span class="impl-badge badge-soon">قريباً</span><span contenteditable="true">مسؤول محتوى صومالي في جيجيقا</span></div>
+        <div class="impl-row"><span class="impl-badge badge-soon">قريباً</span><span contenteditable="true">مدير عمليات بديل لجزمان (تدريب)</span></div>
+        <div class="impl-row"><span class="impl-badge badge-later">مستقبل</span><span contenteditable="true">مدير عمليات خليجي مستقل</span></div>
+        <div class="impl-row"><span class="impl-badge badge-later">مستقبل</span><span contenteditable="true">قسم خدمة عملاء منفصل عن المبيعات</span></div>
+        <div class="impl-row"><span class="impl-badge badge-later">مستقبل</span><span contenteditable="true">مكتب مصر أو غرب أفريقيا</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 5 ══════════════════════ -->
+<div class="page" id="p5">
+  <div class="s-head">
+    <div class="s-title">مصفوفة المسؤوليات</div>
+    <div class="s-desc">من يفعل · من يقرر · من يستشار · من يُبلَّغ — RACI</div>
+  </div>
+
+  <div class="raci-wrap">
+  <table class="raci-table">
+    <thead>
+      <tr>
+        <th class="func">الوظيفة / العملية</th>
+        <th>محمد</th>
+        <th>عبدالباسط</th>
+        <th>عبدالله</th>
+        <th>سارة</th>
+        <th>جزمان</th>
+        <th>ريم</th>
+        <th>شيماء</th>
+        <th>زياد</th>
+        <th>ميمونة</th>
+        <th>موسى</th>
+        <th>إيلاف</th>
+        <th>محمود/حنان</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="func">مبيعات B2C</td>
+        <td><span class="a">A</span></td><td><span class="i">I</span></td>
+        <td><span class="r">R</span></td><td><span class="i">I</span></td>
+        <td></td><td><span class="c">C</span></td>
+        <td><span class="c">C</span></td><td></td>
+        <td><span class="r">R</span></td><td><span class="r">R</span></td>
+        <td></td><td></td>
+      </tr>
+      <tr>
+        <td class="func">مبيعات B2B</td>
+        <td><span class="a">A</span></td><td><span class="i">I</span></td>
+        <td><span class="c">C</span></td><td></td>
+        <td></td><td><span class="c">C</span></td>
+        <td><span class="c">C</span></td><td></td>
+        <td><span class="r">R</span></td><td><span class="r">R</span></td>
+        <td></td><td></td>
+      </tr>
+      <tr>
+        <td class="func">نسك وتأشيرات</td>
+        <td><span class="a">A</span></td><td><span class="i">I</span></td>
+        <td></td><td><span class="c">C</span></td>
+        <td><span class="r">R</span></td><td></td>
+        <td></td><td><span class="c">C</span></td>
+        <td></td><td><span class="i">I</span></td>
+        <td><span class="i">I</span></td><td></td>
+      </tr>
+      <tr>
+        <td class="func">حجوزات السكن</td>
+        <td><span class="a">A</span></td><td><span class="c">C</span></td>
+        <td></td><td><span class="r">R</span></td>
+        <td><span class="c">C</span></td><td><span class="i">I</span></td>
+        <td></td><td></td>
+        <td></td><td></td>
+        <td><span class="i">I</span></td><td><span class="i">I</span></td>
+      </tr>
+      <tr>
+        <td class="func">تنسيق النقل</td>
+        <td><span class="a">A</span></td><td><span class="c">C</span></td>
+        <td></td><td><span class="c">C</span></td>
+        <td></td><td></td>
+        <td></td><td><span class="r">R</span></td>
+        <td></td><td></td>
+        <td><span class="r">R</span></td><td><span class="c">C</span></td>
+      </tr>
+      <tr>
+        <td class="func">العمليات السعودية</td>
+        <td><span class="i">I</span></td><td><span class="a">A</span></td>
+        <td></td><td><span class="i">I</span></td>
+        <td><span class="c">C</span></td><td><span class="i">I</span></td>
+        <td></td><td><span class="c">C</span></td>
+        <td></td><td></td>
+        <td><span class="r">R</span></td><td><span class="r">R</span></td>
+      </tr>
+      <tr>
+        <td class="func">التحصيل المالي</td>
+        <td><span class="a">A</span></td><td><span class="i">I</span></td>
+        <td></td><td><span class="i">I</span></td>
+        <td></td><td><span class="r">R</span></td>
+        <td></td><td></td>
+        <td><span class="c">C</span></td><td><span class="c">C</span></td>
+        <td></td><td></td>
+      </tr>
+      <tr>
+        <td class="func">مسؤول المجموعة</td>
+        <td><span class="a">A</span></td><td><span class="i">I</span></td>
+        <td><span class="r">R</span></td><td><span class="c">C</span></td>
+        <td><span class="c">C</span></td><td><span class="c">C</span></td>
+        <td></td><td><span class="c">C</span></td>
+        <td></td><td></td>
+        <td><span class="i">I</span></td><td><span class="i">I</span></td>
+      </tr>
+      <tr>
+        <td class="func">التسويق والمحتوى</td>
+        <td><span class="a">A</span></td><td><span class="i">I</span></td>
+        <td><span class="c">C</span></td><td></td>
+        <td></td><td></td>
+        <td><span class="r">R</span></td><td></td>
+        <td><span class="c">C</span></td><td><span class="i">I</span></td>
+        <td></td><td></td>
+      </tr>
+      <tr>
+        <td class="func">التقارير والأداء</td>
+        <td><span class="r">R</span></td><td><span class="r">R</span></td>
+        <td><span class="i">I</span></td><td><span class="i">I</span></td>
+        <td><span class="i">I</span></td><td><span class="r">R</span></td>
+        <td><span class="i">I</span></td><td><span class="i">I</span></td>
+        <td><span class="i">I</span></td><td><span class="i">I</span></td>
+        <td><span class="i">I</span></td><td><span class="i">I</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="raci-legend">
+    <div class="raci-legend-item"><span class="r">R</span> مسؤول التنفيذ</div>
+    <div class="raci-legend-item"><span class="a">A</span> صاحب القرار والمساءلة</div>
+    <div class="raci-legend-item"><span class="c">C</span> يُستشار</div>
+    <div class="raci-legend-item"><span class="i">I</span> يُبلَّغ فقط</div>
+  </div>
+</div>
+
+<!-- ══════════════════════ PAGE 6 ══════════════════════ -->
+<div class="page" id="p6">
+  <div class="s-head">
+    <div class="s-title">المخاطر الهيكلية — أهم 5 مخاطر وحلولها</div>
+    <div class="s-desc">مخاطر حرجة تحتاج إجراء فوري — تجاهلها يكلف الشركة خسائر تشغيلية موسمية</div>
+  </div>
+
+  <!-- Risk 1 -->
+  <div class="risk-card">
+    <div class="risk-head">
+      <div class="risk-num risk-h">1</div>
+      <div class="risk-title" contenteditable="true">الاعتماد الكامل على جزمان — نقطة فشل وحيدة</div>
+      <span class="risk-badge rb-critical">حرج</span>
+    </div>
+    <div class="risk-body">
+      <div>
+        <div class="risk-section-lbl">الخطر</div>
+        <div class="risk-text" contenteditable="true">جزمان تتحكم في نظام نسك، الإيميلات، اليوزرات، كشوفات التسكين، وخطابات السفارة. غيابها لأي سبب = توقف كامل للعمليات وخسارة فرص في الموسم.</div>
+      </div>
+      <div class="risk-fix">
+        <div class="risk-section-lbl">الحل الفوري</div>
+        <div class="risk-text" contenteditable="true">توثيق جميع الإجراءات خلال أسبوعين + تدريب سارة أو زياد على الأساسيات + تجميع كل اليوزرات في مستند آمن واحد + اتفاقية عدم إفشاء.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk 2 -->
+  <div class="risk-card">
+    <div class="risk-head">
+      <div class="risk-num risk-h">2</div>
+      <div class="risk-title" contenteditable="true">شيماء محمّلة بأدوار متعددة ومتعارضة</div>
+      <span class="risk-badge rb-critical">حرج</span>
+    </div>
+    <div class="risk-body">
+      <div>
+        <div class="risk-section-lbl">الخطر</div>
+        <div class="risk-text" contenteditable="true">شيماء تجمع: سوشيال ميديا + دعم فني نسك + ردود على العملاء. الأدوار متعارضة إبداعياً وتشغيلياً، وتؤدي لضعف جودة كل منهما.</div>
+      </div>
+      <div class="risk-fix">
+        <div class="risk-section-lbl">الحل</div>
+        <div class="risk-text" contenteditable="true">فصل الدعم الفني لنسك وتحويله لجزمان أو زياد فوراً. شيماء = تسويق ومحتوى فقط. الرد على العملاء = عبدالله بيان أو مسؤول المجموعة.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk 3 -->
+  <div class="risk-card">
+    <div class="risk-head">
+      <div class="risk-num risk-h">3</div>
+      <div class="risk-title" contenteditable="true">غياب مسؤول المجموعة — الكرة تقع بين الكراسي</div>
+      <span class="risk-badge rb-critical">حرج</span>
+    </div>
+    <div class="risk-body">
+      <div>
+        <div class="risk-section-lbl">الخطر</div>
+        <div class="risk-text" contenteditable="true">لا يوجد شخص يملك رحلة العميل كاملاً. المبيعات تبيع وتختفي، والعمليات لا تعلم بالمتطلبات الخاصة. نتيجة: تأخيرات، مشاكل ميدانية، عملاء ساخطون.</div>
+      </div>
+      <div class="risk-fix">
+        <div class="risk-section-lbl">الحل</div>
+        <div class="risk-text" contenteditable="true">تعيين مسؤول مجموعة لكل رحلة قادمة فوراً — حتى لو بصفة مؤقتة. عبدالله بيان لـB2C، سارة للمجموعات. نموذج تسليم إلزامي بين المبيعات والعمليات.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk 4 -->
+  <div class="risk-card">
+    <div class="risk-head">
+      <div class="risk-num risk-m">4</div>
+      <div class="risk-title" contenteditable="true">ثغرة التحصيل المالي — تسجيل بدون تحقق</div>
+      <span class="risk-badge rb-high">عالٍ</span>
+    </div>
+    <div class="risk-body">
+      <div>
+        <div class="risk-section-lbl">الخطر</div>
+        <div class="risk-text" contenteditable="true">ريم تسجّل الخصم بناءً على إيصال دون التحقق من دخول المبلغ فعلياً للحساب. لا يوجد وصول مباشر للحساب البنكي. هذا يخلق خسائر غير مكتشفة.</div>
+      </div>
+      <div class="risk-fix">
+        <div class="risk-section-lbl">الحل</div>
+        <div class="risk-text" contenteditable="true">منح ريم صلاحية عرض قراءة فقط للحساب البنكي، أو إلزام المالك بإرسال لقطة شاشة من كشف البنك قبل تسجيل أي دفعة.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk 5 -->
+  <div class="risk-card">
+    <div class="risk-head">
+      <div class="risk-num risk-m">5</div>
+      <div class="risk-title" contenteditable="true">مكاتب الأقاليم بدون خطوط إشراف واضحة</div>
+      <span class="risk-badge rb-high">عالٍ</span>
+    </div>
+    <div class="risk-body">
+      <div>
+        <div class="risk-section-lbl">الخطر</div>
+        <div class="risk-text" contenteditable="true">مكتب الصومال ونيجيريا يعملان بنصف استقلالية دون إطار تقارير واضح. لا يوجد إجراء موحد لكيفية إرسال الملفات والجوازات والمدفوعات للمركز.</div>
+      </div>
+      <div class="risk-fix">
+        <div class="risk-section-lbl">الحل</div>
+        <div class="risk-text" contenteditable="true">تقرير أسبوعي موحد من ميمونة وموسى لمحمد. نموذج إرسال جوازات موحد. تحديد موعد ثابت لتسليم الملفات (مثلاً: كل اثنين). مسار واضح لإرسال المدفوعات.</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end p6 -->
+
+<script>
+function sp(id,tab){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  tab.classList.add('active');
+}
+</script>
+</body>
+</html>
